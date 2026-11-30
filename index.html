@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Académie MNL</title>
+<meta name="description" content="Apprends Python et HTML sur ton téléphone, en leçons de 2 minutes.">
+<meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#0b1020;--card:#151c33;--line:#2a3458;--txt:#eef1ff;--mut:#9aa5cc;--y:#ffc83d;--g:#35d07f;--r:#ff6375;--b:#6f8cff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,Roboto,sans-serif;padding:0 16px 40px;max-width:560px;margin:auto}
+header{display:flex;align-items:center;gap:10px;padding:16px 0;position:sticky;top:0;background:var(--bg);z-index:2}
+header b{font-size:19px;flex:1}header b i{color:var(--y);font-style:normal}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700}
+h1{font-size:27px;line-height:1.2;margin:8px 0}h2{font-size:20px;margin:22px 0 10px}p{margin:8px 0}.mut{color:var(--mut)}
+.card{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;color:inherit;font:inherit}
+button{cursor:pointer;font:inherit;color:inherit}button:disabled{opacity:.45;cursor:default}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;margin:10px 0;background:var(--y);color:#1b1500;font-weight:800;text-align:center;text-decoration:none}
+.btn.alt{background:var(--card);color:var(--txt);border:1px solid var(--line)}.btn.wa{background:var(--g);color:#04210f}
+.bar{height:9px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px}.bar u{display:block;height:100%;background:var(--g)}
+.row{display:flex;gap:12px;align-items:center}.num{flex:none;width:38px;height:38px;border-radius:12px;background:var(--line);display:grid;place-items:center;font-weight:800}
+.done .num{background:var(--g);color:#04210f}
+pre,textarea,input{font:14px/1.6 ui-monospace,Menlo,monospace;background:#05070f;color:#d7ffe5;border:1px solid var(--line);border-radius:14px;padding:14px;width:100%}
+pre{white-space:pre-wrap;word-break:break-word}textarea{min-height:150px;resize:vertical}
+iframe{width:100%;height:190px;background:#fff;border:0;border-radius:14px;margin-top:8px}
+.opt{font-family:ui-monospace,Menlo,monospace;font-size:14px}.ok{border-color:var(--g);background:#10351f}.ko{border-color:var(--r);background:#3a1520}
+.msg{font-weight:700;min-height:24px;margin-top:8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><b>Académie <i>MNL</i></b><span class="chip" id="streak"></span><span class="chip" id="xp"></span></header>
+<main id="app"></main>
+<script>
+"use strict";
+// ---------- Leçons ----------
+// q : [question, bonne réponse, mauvaise, mauvaise]
+// f : exercice à compléter (Python) ; h : éditeur en direct (HTML)
+const COURS={
+python:{nom:"Python",desc:"Fais parler et réfléchir ton téléphone",l:[
+{t:"Afficher un message",x:"print() affiche un texte à l'écran. Le texte s'écrit entre guillemets.",c:'print("Bonjour le Congo")',q:[["Que fait print() ?","Il affiche à l'écran","Il imprime sur papier","Il efface le texte"],["Quelle ligne est correcte ?",'print("Salut")','print(Salut tout le monde)','Print("Salut")']],f:["Complète pour afficher Kinshasa :",'____("Kinshasa")',["print"]]},
+{t:"Les variables",x:"Une variable garde une information sous un nom. On utilise le signe =.",c:'ville = "Goma"\nprint(ville)',q:[["Après age = 18, que vaut age ?","18",'"age"',"0"],['nom = "Sarah" puis print(nom) affiche…',"Sarah","nom",'"nom"']],f:["Range 5 dans la variable points :","points ____ 5",["="]]},
+{t:"Poser une question",x:"input() pose une question et attend la réponse. La réponse est toujours un texte.",c:'nom = input("Ton nom ? ")\nprint("Bonjour", nom)',q:[["Quelle fonction attend une réponse ?","input()","print()","ask()"],["La réponse de input() est…","un texte","toujours un nombre","rien"]],f:["Complète :",'age = ____("Ton âge ? ")',["input"]]},
+{t:"Calculer",x:"+  -  *  /  servent à calculer. int() transforme un texte en nombre entier.",c:'prix = int(input("Prix ? "))\nprint(prix * 3)',q:[["Que vaut 4 * 5 ?","20","9","45"],['Que fait int("12") ?',"Il donne le nombre 12","Il affiche 12","Il donne le texte 12"]],f:["Multiplie a par b :","total = a ____ b",["*"]]},
+{t:"Les conditions",x:"if veut dire « si ». else veut dire « sinon ». N'oublie pas les deux-points et le décalage.",c:'note = 12\nif note >= 10:\n    print("Réussi")\nelse:\n    print("Courage")',q:[["Avec note = 8, ce code affiche…","Courage","Réussi","8"],["Que signifie >= ?","plus grand ou égal","plus petit","différent"]],f:["Complète le « sinon » :",'if x > 0:\n    print("positif")\n____:\n    print("autre")',["else"]]},
+{t:"Répéter avec for",x:"for répète des instructions. range(3) donne 0, 1 puis 2.",c:'for i in range(3):\n    print("MNL", i)',q:[["Combien de lignes sont affichées ?","3","2","4"],["La première valeur de i est…","0","1","3"]],f:["Répète 5 fois :","for i in ____(5):\n    print(i)",["range"]]},
+{t:"Les listes",x:"Une liste garde plusieurs valeurs entre crochets. La première position est 0.",c:'villes = ["Kinshasa", "Matadi"]\nprint(villes[0])\nvilles.append("Bukavu")',q:[["villes[0] vaut…","Kinshasa","Matadi","0"],["append() sert à…","ajouter un élément","supprimer la liste","trier"]],f:["Ajoute 7 à la liste notes :","notes.____(7)",["append"]]},
+{t:"Créer une fonction",x:"def crée ta propre commande. return renvoie un résultat.",c:'def double(n):\n    return n * 2\n\nprint(double(6))',q:[["Ce code affiche…","12","6","double"],["Quel mot crée une fonction ?","def","for","func"]],f:["Renvoie la somme :","def somme(a, b):\n    ____ a + b",["return"]]}
+]},
+html:{nom:"HTML",desc:"Crée tes propres pages web",l:[
+{t:"Titre et paragraphe",x:"h1 est le grand titre. p est un paragraphe. Une balise s'ouvre puis se ferme.",c:"<h1>Bienvenue chez moi</h1>\n<p>Je construis mon avenir</p>",q:[["Quelle balise fait le grand titre ?","<h1>","<p>","<big>"],["Comment ferme-t-on un paragraphe ?","</p>","<p/ >","<\\p>"]],h:["Écris un titre h1 et un paragraphe p.",["h1","p"]]},
+{t:"La structure d'une page",x:"Une page complète a un head (informations) et un body (ce qu'on voit).",c:"<!doctype html>\n<html>\n<head><title>Ma page</title></head>\n<body>\n  <h1>Salut</h1>\n</body>\n</html>",q:[["Le contenu visible se met dans…","<body>","<head>","<title>"],["<title> sert à…","nommer l'onglet","faire un grand titre","changer la couleur"]],h:["Écris une page avec body et un titre h1 dedans.",["body","h1"]]},
+{t:"Les liens",x:"La balise a crée un lien. href indique l'adresse.",c:'<a href="https://wikipedia.org">Visiter Wikipédia</a>',q:[["Quel attribut contient l'adresse ?","href","src","link"],["Quelle balise crée un lien ?","<a>","<url>","<li>"]],h:["Crée un lien avec a et href.",["a[href]"]]},
+{t:"Les images",x:"img affiche une image. src donne le fichier, alt la décrit. img ne se ferme pas.",c:'<img src="icon-192.png" alt="Logo" width="100">',q:[["alt sert à…","décrire l'image","l'agrandir","la colorer"],["Le fichier de l'image est dans…","src","href","alt"]],h:["Ajoute une image avec src et alt.",["img[src][alt]"]]},
+{t:"Les listes",x:"ul crée une liste à puces. Chaque élément est un li.",c:"<ul>\n  <li>Python</li>\n  <li>HTML</li>\n</ul>",q:[["Un élément de liste s'écrit…","<li>","<ul>","<item>"],["ul crée une liste…","à puces","numérotée","d'images"]],h:["Fais une liste ul avec au moins 2 li.",["ul li:nth-of-type(2)"]]},
+{t:"Les couleurs avec CSS",x:"CSS change l'apparence. On peut l'écrire dans une balise style.",c:"<style>\n  h1 { color: blue; }\n</style>\n<h1>Titre bleu</h1>",q:[["Quelle propriété change la couleur du texte ?","color","text","paint"],["Le CSS se place dans la balise…","<style>","<css>","<design>"]],h:["Ajoute une balise style et un titre h1 coloré.",["style","h1"]]},
+{t:"Un beau bouton",x:"button crée un bouton. background colore le fond, border-radius arrondit les coins.",c:"<style>\n  button {\n    background: orange;\n    border: 0;\n    border-radius: 20px;\n    padding: 14px 28px;\n  }\n</style>\n<button>Clique ici</button>",q:[["Pour arrondir les coins :","border-radius","round","corner"],["background change…","la couleur du fond","la taille du texte","la police"]],h:["Crée un button et décore-le avec style.",["style","button"]]},
+{t:"Ta page de présentation",x:"Assemble tout : un titre, un texte, une liste et un lien vers ton WhatsApp.",c:'<h1>Je suis Grace</h1>\n<p>J\'apprends à coder.</p>\n<ul><li>HTML</li><li>Python</li></ul>\n<a href="https://wa.me/">Mon WhatsApp</a>',q:[["Un numéro WhatsApp dans un lien commence par…","https://wa.me/","whatsapp::","tel-wa/"],["Avant de publier ton numéro, tu dois…","accepter que tous le voient","le colorer","rien du tout"]],h:["Crée ta page : h1, p, une liste ul et un lien a.",["h1","p","ul li","a[href]"]]}
+]}};
+// ---------- État ----------
+const KEY="academie-mnl";
+let S={done:{},xp:0,streak:0,day:"",nom:""};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const jour=(d=0)=>new Date(Date.now()-d*864e5).toLocaleDateString("fr-CA");
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fait=k=>COURS[k].l.filter((_,i)=>S.done[k+i]).length;
+const URL_APP=location.origin+location.pathname;
+let install=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();install=e;const b=$("#inst");if(b)b.hidden=false});
+function entete(){const actif=S.day===jour()||S.day===jour(1);$("#streak").textContent="Série "+(actif?S.streak:0)+" j";$("#xp").textContent=S.xp+" pts"}
+function page(html){app.innerHTML=html;entete();scrollTo(0,0)}
+// ---------- Écrans ----------
+function accueil(){
+ page(`<h1>Apprends à coder avec ton téléphone</h1><p class="mut">Des leçons de 2 minutes. Gratuit, sans inscription.</p>`+
+ Object.entries(COURS).map(([k,c])=>`<a class="card" style="text-decoration:none" href="#${k}"><b style="font-size:20px">${c.nom}</b><div class="mut">${c.desc}</div><div class="bar"><u style="width:${fait(k)/c.l.length*100}%"></u></div><small class="mut">${fait(k)} / ${c.l.length} leçons</small></a>`).join("")+
+ `<button class="btn alt" id="inst" ${install?"":"hidden"}>Installer l'application</button>
+ <button class="btn" id="defi">Inviter un ami</button>
+ <h2>Aller plus loin</h2><div class="card">Formation avec un formateur : Python, HTML, sites web et applications.<a class="btn wa" href="https://wa.me/243846464895?text=${encodeURIComponent("Bonjour, je viens d'Académie MNL et je veux une formation.")}">Écrire sur WhatsApp</a></div>
+ <p class="mut" style="text-align:center">Une création de Manasse MNL</p>`);
+ $("#inst").onclick=()=>{if(install){install.prompt();install=null;$("#inst").hidden=true}};
+ $("#defi").onclick=()=>partager("J'apprends à coder sur mon téléphone avec Académie MNL. J'ai "+S.xp+" points. Fais mieux que moi : "+URL_APP);
+}
+function parcours(k){
+ const c=COURS[k];
+ page(`<a class="mut" href="#">← Accueil</a><h1>Parcours ${c.nom}</h1>`+
+ c.l.map((l,i)=>{const ouvert=i===0||S.done[k+(i-1)]||S.done[k+i];return `<button class="card ${S.done[k+i]?"done":""}" data-i="${i}" ${ouvert?"":"disabled"}><div class="row"><span class="num">${S.done[k+i]?"✓":i+1}</span><span><b>${l.t}</b><br><small class="mut">${S.done[k+i]?"Terminée":ouvert?"Commencer":"Termine la leçon précédente"}</small></span></div></button>`}).join("")+
+ (fait(k)===c.l.length?`<a class="btn" href="#${k}/attestation">Mon attestation ${c.nom}</a>`:""));
+ app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>location.hash=k+"/"+b.dataset.i);
+}
+function lecon(k,i){
+ const l=COURS[k].l[i];let reste=l.q.length+1;
+ page(`<a class="mut" href="#${k}">← Parcours ${COURS[k].nom}</a><h1>${i+1}. ${esc(l.t)}</h1><p>${esc(l.x)}</p><pre>${esc(l.c)}</pre>
+ <h2>Quiz</h2><div id="quiz"></div><h2>À toi de jouer</h2><div id="exo"></div><button class="btn" id="fin" disabled>Terminer la leçon</button>`);
+ const reussi=()=>{if(--reste===0)$("#fin").disabled=false};
+ l.q.forEach(([q,bon,...faux])=>{
+  const d=document.createElement("div");d.innerHTML=`<p><b>${esc(q)}</b></p>`;
+  let trouve=false;
+  [bon,...faux].map(o=>[Math.random(),o]).sort((a,b)=>a[0]-b[0]).forEach(([,o])=>{
+   const b=document.createElement("button");b.className="card opt";b.textContent=o;
+   b.onclick=()=>{if(trouve)return;if(o===bon){trouve=true;b.classList.add("ok");reussi()}else b.classList.add("ko")};d.append(b)});
+  $("#quiz").append(d)});
+ let valide=false;const gagne=()=>{if(!valide){valide=true;reussi()}};
+ const exo=$("#exo");
+ if(l.f){
+  exo.innerHTML=`<p>${esc(l.f[0])}</p><pre>${esc(l.f[1])}</pre><input id="rep" placeholder="Écris ce qui manque" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Ta réponse"><button class="btn alt" id="ver">Vérifier</button><div class="msg" id="msg" role="status"></div>`;
+  $("#ver").onclick=()=>{const ok=l.f[2].includes($("#rep").value.trim());$("#msg").textContent=ok?"Bravo, c'est juste !":"Pas encore. Relis l'exemple (attention aux majuscules).";$("#msg").style.color=ok?"var(--g)":"var(--r)";if(ok)gagne()};
+ }else{
+  exo.innerHTML=`<p>${esc(l.h[0])}</p><textarea id="code" autocapitalize="off" spellcheck="false" placeholder="Écris ton code ici" aria-label="Ton code"></textarea><button class="btn alt" id="ex">Copier l'exemple</button><iframe id="vue" sandbox="" title="Résultat"></iframe><div class="msg" id="msg" role="status"></div>`;
+  const maj=()=>{const v=$("#code").value;$("#vue").srcdoc=v;
+   const doc=new DOMParser().parseFromString(v,"text/html");
+   // chaque élément demandé doit être écrit par l'élève et avoir un contenu
+   const manque=l.h[1].filter(s=>{const e=doc.querySelector(s);if(!e)return true;const nom=e.tagName.toLowerCase();
+     if(!new RegExp("<"+nom+"[\\s>/]","i").test(v))return true;return nom!=="img"&&nom!=="body"&&!e.textContent.trim()});
+   $("#msg").textContent=manque.length?(v?"Il manque encore : "+manque.map(s=>s.split(/[\[ :]/)[0]).join(", "):""):"Bravo, ta page fonctionne !";
+   $("#msg").style.color=manque.length?"var(--y)":"var(--g)";if(!manque.length)gagne()};
+  $("#code").oninput=maj;$("#ex").onclick=()=>{$("#code").value=l.c;maj()};
+ }
+ $("#fin").onclick=()=>{
+  if(!S.done[k+i]){S.done[k+i]=1;S.xp+=10;if(S.day!==jour()){S.streak=S.day===jour(1)?S.streak+1:1;S.day=jour()}save()}
+  bravo(k,i)};
+}
+function bravo(k,i){
+ const c=COURS[k],dernier=fait(k)===c.l.length;
+ page(`<h1>Leçon réussie !</h1><p class="mut">${esc(c.l[i].t)}</p><canvas id="cv" width="1080" height="1080" style="width:100%;border-radius:18px"></canvas>
+ <button class="btn wa" id="part">Partager ma réussite</button>
+ <a class="btn" href="#${k}${dernier?"/attestation":i+1<c.l.length?"/"+(i+1):""}">${dernier?"Voir mon attestation":"Continuer"}</a>`);
+ carte(["J'AI RÉUSSI","Leçon "+(i+1)+" · "+c.nom,c.l[i].t,S.xp+" points"]);
+ $("#part").onclick=()=>partager("J'ai réussi la leçon « "+c.l[i].t+" » sur Académie MNL. Essaie : "+URL_APP,true);
+}
+function attestation(k){
+ const c=COURS[k];if(fait(k)<c.l.length){location.hash=k;return}
+ page(`<a class="mut" href="#${k}">← Parcours ${c.nom}</a><h1>Ton attestation</h1><input id="nom" maxlength="32" placeholder="Écris ton nom" aria-label="Ton nom" value="${esc(S.nom)}">
+ <canvas id="cv" width="1080" height="1080" style="width:100%;border-radius:18px;margin-top:10px"></canvas><button class="btn wa" id="part">Partager mon attestation</button>
+ <p class="mut">Attestation de fin de parcours, ce n'est pas un diplôme officiel.</p>`);
+ const dessin=()=>carte(["ATTESTATION",S.nom||"Ton nom","a terminé le parcours "+c.nom,c.l.length+" leçons · "+new Date().toLocaleDateString("fr-FR")]);
+ dessin();$("#nom").oninput=e=>{S.nom=e.target.value;save();dessin()};
+ $("#part").onclick=()=>partager("J'ai terminé le parcours "+c.nom+" sur Académie MNL : "+URL_APP,true);
+}
+// ---------- Carte à partager ----------
+function carte([a,b,c,d]){
+ const g=$("#cv").getContext("2d");g.fillStyle="#0b1020";g.fillRect(0,0,1080,1080);
+ g.strokeStyle="#ffc83d";g.lineWidth=14;g.strokeRect(40,40,1000,1000);g.textAlign="center";
+ const t=(s,y,taille,coul)=>{g.fillStyle=coul;g.font="800 "+taille+"px system-ui,sans-serif";g.fillText(s,540,y,920)};
+ t("ACADÉMIE MNL",170,44,"#9aa5cc");t(a,360,100,"#ffc83d");t(b,540,70,"#fff");t(c,650,50,"#eef1ff");t(d,780,42,"#35d07f");t("Apprends à coder sur ton téléphone",950,36,"#9aa5cc");
+}
+async function partager(texte,image){
+ try{
+  if(image&&navigator.canShare){
+   const blob=await new Promise(r=>$("#cv").toBlob(r,"image/png"));
+   const file=new File([blob],"academie-mnl.png",{type:"image/png"});
+   if(navigator.canShare({files:[file]})){await navigator.share({files:[file],text:texte});return}
+  }
+  if(navigator.share){await navigator.share({text:texte});return}
+ }catch(e){if(e.name==="AbortError")return}
+ location.href="https://wa.me/?text="+encodeURIComponent(texte);
+}
+// ---------- Navigation ----------
+function route(){
+ const [k,x]=location.hash.slice(1).split("/");
+ if(!Object.hasOwn(COURS,k))return accueil();
+ if(x===undefined)return parcours(k);
+ if(x==="attestation")return attestation(k);
+ const i=Number(x);
+ if(!COURS[k].l[i]||(i>0&&!S.done[k+(i-1)]&&!S.done[k+i]))return parcours(k);
+ lecon(k,i);
+}
+addEventListener("hashchange",route);route();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
